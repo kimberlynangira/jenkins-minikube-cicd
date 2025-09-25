@@ -5,3 +5,4 @@ This repository holds my initial scripts and configurations for the DevOps learn
 * Python scripts for automation.
 * Bash scripts for system tasks.
 * Docker files for containerizing applications.
+* First commit completed successfully!
