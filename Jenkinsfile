@@ -24,19 +24,16 @@ pipeline {
                 sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
             }
         }
-    }
-}
 stage('Deploy to Kubernetes') {
             steps {
                 script {
-                    // 1. Point kubectl to the Minikube environment (essential!)
-                    sh "minikube kubectl -- set image deployment/system-reporter-deployment system-reporter=${IMAGE_NAME}:${IMAGE_TAG}"
+                    // 1. Point kubectl to the Minikube environment (essen>
+                    sh "minikube kubectl -- set image deployment/system-re>
 
                     // 2. Wait for the deployment rollout to complete
-                    sh "minikube kubectl -- rollout status deployment/system-reporter-deployment"
-                }
-            }
-        }
-    }
-}
-
+                    sh "minikube kubectl -- rollout status deployment/syst>       
+                  }
+              }
+         }
+     }
+ }
