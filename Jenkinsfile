@@ -17,21 +17,11 @@ pipeline {
             }
         }
 
-        stage('Build Docker Image') {
+ stage('Build Docker Image') {
             steps {
-                script {
-                    // IMPORTANT: For Jenkins to interact with Docker, we must 
-                    // mount the Docker socket into the Jenkins container.
-                    // Since we didn't do that when running the container, 
-                    // we'll print the build command for manual execution 
-                    // first, and then optimize the Jenkins setup.
-
-                    echo "--- Docker Build Command (Manual Execution Required) ---"
-                    echo "Docker is not available inside the current Jenkins container."
-                    echo "Run the following command on your host machine to build the image:"
-                    echo "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
-                    echo "--------------------------------------------------------"
-                }
+                // This command executes 'docker build' inside the Jenkins container,
+                // which works because we mounted the Docker socket in the container run command.
+                sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
             }
         }
     }
