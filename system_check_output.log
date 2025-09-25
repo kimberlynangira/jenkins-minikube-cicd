@@ -1,0 +1,15 @@
+--- Running system check on: /home/kimberly-nangira ---
+
+Contents found (Top 10):
+  [DIR] Documents
+  [FILE] .bashrc
+  [DIR] .pki
+  [FILE] automate.sh
+  [FILE] .gitconfig
+  [FILE] .sudo_as_admin_successful
+  [FILE] .profile
+  [DIR] .local
+  [DIR] Music
+  [DIR] .vscode
+
+System check complete.
