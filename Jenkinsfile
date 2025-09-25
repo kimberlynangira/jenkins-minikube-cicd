@@ -26,3 +26,16 @@ pipeline {
         }
     }
 }
+stage('Deploy to Kubernetes') {
+            steps {
+                script {
+                    // 1. Point kubectl to the Minikube environment (essential!)
+                    sh "minikube kubectl -- set image deployment/system-reporter-deployment system-reporter=${IMAGE_NAME}:${IMAGE_TAG}"
+
+                    // 2. Wait for the deployment rollout to complete
+                    sh "minikube kubectl -- rollout status deployment/system-reporter-deployment"
+                }
+            }
+        }
+    }
+}
