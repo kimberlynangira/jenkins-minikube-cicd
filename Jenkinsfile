@@ -38,4 +38,5 @@ stage('Deploy to Kubernetes') {
             }
         }
     }
+}
 
